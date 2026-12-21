@@ -122,3 +122,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* CAG brand refresh: deep royal blue and silver */
+:root{
+  --navy:#101a2e;
+  --navy2:#172b49;
+  --blue:#2457b8;
+  --gold:#c6cfdb;
+  --gold-soft:#e1e7ef;
+  --ink:#172235;
+  --muted:#687487;
+  --line:#e4e9f0;
+  --paper:#f7f8fa;
+}
+.brandmark{background:#14284a;color:#e1e7ef}
+.btn{background:#2457b8}
+.btn.gold{background:linear-gradient(135deg,#dce3ec,#bfcbd9);color:#14213a}
+.eyebrow{color:#607da9}
+.hero{background:linear-gradient(118deg,#101a2e 0%,#17345f 52%,#2457a8 100%)}
+.hero:before{background:radial-gradient(ellipse at 82% 24%,#8ba9d52b,transparent 38%),linear-gradient(90deg,transparent 55%,#ffffff07)}
+.hero .eyebrow{color:#d8e1ed}
+.feature-icon{background:#edf2f8;color:#2457b8}
+.pill{background:#edf2f8;color:#2457b8}
+.text-link,.text-button,.breadcrumbs a{color:#2457b8}
+.field input:focus,.field textarea:focus{border-color:#4777c6;box-shadow:0 0 0 3px #2457b818}
+.check-row input,.candidate-options input{accent-color:#2457b8}
+.candidate-options label:has(input:checked){border-color:#4777c6;background:#f1f5fb}
+.faq-item summary:after{color:#7189aa}
+.footer-links a:hover{color:#dce4ee}
+.public-pagehead{background:radial-gradient(ellipse at 95% 12%,#eaf0f8 0,transparent 42%)}
+.cta{background:linear-gradient(115deg,#eef2f7,#e5ebf3);border-color:#dce4ee}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
