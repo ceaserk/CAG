@@ -33,4 +33,9 @@ export async function finishSuperAdminSetup() {
     id: user.id, email, full_name: "Adrian Clark", role: "super_admin", is_active: true
   }, { onConflict: "id" });
   if (profileError) throw new Error("Your password was saved, but your administrator profile could not be created. Please contact CAG support.");
+
+  // Refresh the browser session so the newly assigned trusted app_metadata role
+  // is reflected in the user's JWT on the next request.
+  const { error: refreshError } = await session.auth.refreshSession();
+  if (refreshError) throw new Error("Your administrator profile was created, but your session needs refreshing. Sign in again.");
 }
