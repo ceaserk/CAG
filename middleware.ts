@@ -5,6 +5,7 @@ export async function middleware(request: NextRequest) {
   const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
   const isLoginRoute = request.nextUrl.pathname === "/admin/login";
   const isSetPasswordRoute = request.nextUrl.pathname === "/admin/set-password";
+  const isResetPasswordRoute = request.nextUrl.pathname === "/admin/reset-password";
 
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -31,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   // Keep the recruiter sign-in route reachable, but require an authenticated,
   // active CAG profile for every other /admin route.
-  if (isAdminRoute && !isLoginRoute && !isSetPasswordRoute) {
+  if (isAdminRoute && !isLoginRoute && !isSetPasswordRoute && !isResetPasswordRoute) {
     if (!user) return NextResponse.redirect(new URL("/admin/login", request.url));
 
     const { data: profile } = await supabase
