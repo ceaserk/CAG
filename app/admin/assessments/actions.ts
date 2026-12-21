@@ -38,6 +38,10 @@ export async function addAssessmentQuestion(formData: FormData) {
   const points = Number(formData.get("points") || 1);
   if (!assessmentId || !prompt) throw new Error("Question text is required.");
   if (!["mcq", "written"].includes(type)) throw new Error("Choose a valid question type.");
+  const { data: assessment } = await supabase.from("assessments").select("assessment_type").eq("id", assessmentId).maybeSingle();
+  if (!assessment) throw new Error("Assessment not found.");
+  if (assessment.assessment_type === "written" && type !== "written") throw new Error("This assessment accepts written-response questions only.");
+  if (["mcq", "aptitude"].includes(assessment.assessment_type) && type !== "mcq") throw new Error("This assessment accepts multiple-choice questions only.");
   if (!Number.isFinite(points) || points < 0 || points > 1000) throw new Error("Points must be between 0 and 1,000.");
   const options = String(formData.get("options") || "").split("\\n").map(x => x.trim()).filter(Boolean);
   const correct = String(formData.get("correct_answer") || "").trim();
@@ -59,6 +63,11 @@ export async function setAssessmentActive(formData: FormData) {
   const id = String(formData.get("id") || "");
   const active = String(formData.get("active") || "") === "true";
   if (!id) throw new Error("Assessment not found.");
+  if (active) {
+    const { count, error: countError } = await supabase.from("assessment_questions").select("id", { count: "exact", head: true }).eq("assessment_id", id);
+    if (countError) throw new Error(countError.message);
+    if (!count) throw new Error("Add at least one question before activating this assessment.");
+  }
   const { error } = await supabase.from("assessments").update({ is_active: active, updated_at: new Date().toISOString() }).eq("id", id);
   if (error) throw new Error(error.message);
   redirect("/admin/assessments/" + id);
