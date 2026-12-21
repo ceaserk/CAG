@@ -16,7 +16,7 @@ export async function inviteRecruiter(formData:FormData) {
  let admin;
  try { admin=createAdminClient(); } catch(e) { throw new Error(e instanceof Error?e.message:"Supabase admin configuration is missing."); }
  const site=(process.env.CAG_SITE_URL||"https://candidateassessmentgroup.com").replace(/\/$/,"");
- const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:site+"/admin/login"});
+ const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:site+"/auth/callback?next=/admin"});
  if(error||!data.user) throw new Error(error?.message||"The invitation could not be created.");
  const {error:roleError}=await admin.auth.admin.updateUserById(data.user.id,{app_metadata:{...data.user.app_metadata,role:"recruiter"}});
  if(roleError) throw new Error("The invitation was created, but the recruiter role could not be assigned. Contact the administrator.");
