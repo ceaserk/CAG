@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function sitemap(): MetadataRoute.Sitemap { const base="https://candidateassessmentgroup.com"; const paths=["","about","services","industries","assessment-methodology","employers","resources","faqs","contact","privacy","terms","jobs"]; return paths.map(path=>({url:path?base+"/"+path:base,lastModified:new Date(),changeFrequency:path==="jobs"?"daily":"monthly",priority:path===""?1:path==="jobs"?.9:.7})); }
