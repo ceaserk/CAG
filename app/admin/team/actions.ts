@@ -18,7 +18,7 @@ export async function inviteRecruiter(formData:FormData) {
  const site=(process.env.CAG_SITE_URL||"https://candidateassessmentgroup.com").replace(/\/$/,"");
  const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{full_name:name},redirectTo:site+"/admin/login"});
  if(error||!data.user) throw new Error(error?.message||"The invitation could not be created.");
- const {error:roleError}=await admin.auth.admin.updateUserById(data.user.id,{app_metadata:{role:"recruiter"}});
+ const {error:roleError}=await admin.auth.admin.updateUserById(data.user.id,{app_metadata:{...data.user.app_metadata,role:"recruiter"}});
  if(roleError) throw new Error("The invitation was created, but the recruiter role could not be assigned. Contact the administrator.");
  const {error:profileError}=await admin.from("profiles").upsert({id:data.user.id,email,full_name:name,role:"recruiter",is_active:true});
  if(profileError) throw new Error("The invitation was created, but the recruiter profile could not be saved. Contact the administrator.");
