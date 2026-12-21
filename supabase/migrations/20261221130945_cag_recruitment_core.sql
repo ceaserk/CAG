@@ -133,10 +133,11 @@ alter table public.assessments enable row level security;
 alter table public.assessment_questions enable row level security;
 alter table public.assessment_attempts enable row level security;
 
-create policy profiles_read_self_or_admin on public.profiles for select to authenticated using (id=(select auth.uid()) or (select auth.jwt())->'app_metadata'->>'role'='super_admin');
-create policy profiles_admin_insert on public.profiles for insert to authenticated with check ((select auth.jwt())->'app_metadata'->>'role'='super_admin');
-create policy profiles_admin_update on public.profiles for update to authenticated using ((select auth.jwt())->'app_metadata'->>'role'='super_admin') with check ((select auth.jwt())->'app_metadata'->>'role'='super_admin');
-create policy profiles_admin_delete on public.profiles for delete to authenticated using ((select auth.jwt())->'app_metadata'->>'role'='super_admin');
+create policy profiles_admin_manage on public.profiles for all to authenticated
+using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='super_admin' and p.is_active))
+with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='super_admin' and p.is_active));
+create policy profiles_read_self_or_admin on public.profiles for select to authenticated
+using (id=(select auth.uid()) or exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='super_admin' and p.is_active));
 
 create policy organizations_admin_manage on public.organizations for all to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.is_active)) with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.is_active));
 create policy organizations_public_read on public.organizations for select to anon,authenticated using (exists(select 1 from public.jobs j where j.organization_id=organizations.id and j.status='published') or exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.is_active));
