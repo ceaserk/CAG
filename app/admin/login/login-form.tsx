@@ -24,5 +24,6 @@ export default function LoginForm() {
     <div className="field"><label htmlFor="password">Password</label><input id="password" type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password"/></div>
     {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
     <button className="btn" type="submit" disabled={busy} style={{width:"100%"}}>{busy?"Signing in…":"Sign in securely"}</button>
+    <p style={{textAlign:"center",fontSize:12,marginTop:14}}><a href="/admin/reset-password" style={{color:"var(--navy)",textDecoration:"underline"}}>Forgot or need to create your password?</a></p>
   </form>;
 }
