@@ -154,3 +154,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .public-pagehead{background:radial-gradient(ellipse at 95% 12%,#eaf0f8 0,transparent 42%)}
 .cta{background:linear-gradient(115deg,#eef2f7,#e5ebf3);border-color:#dce4ee}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Subtle motion system: polished entrances and responsive interactions */
+@keyframes cag-fade-up{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes cag-fade-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes cag-soft-glow{
+  0%,100%{opacity:.45;transform:scale(.96)}
+  50%{opacity:.8;transform:scale(1.04)}
+}
+.hero .shell>.eyebrow{animation:cag-fade-up .65s both}
+.hero h1{animation:cag-fade-up .75s .08s both}
+.hero p{animation:cag-fade-up .75s .16s both}
+.hero-actions{animation:cag-fade-up .75s .24s both}
+.hero-note{animation:cag-fade-in .9s .38s both}
+.hero:after{animation:cag-soft-glow 9s ease-in-out infinite}
+.public-pagehead{animation:cag-fade-up .65s both}
+.feature{animation:cag-fade-up .65s both}
+.feature:nth-child(2){animation-delay:.08s}
+.feature:nth-child(3){animation-delay:.16s}
+.feature:nth-child(4){animation-delay:.24s}
+.job{animation:cag-fade-up .55s both}
+.job:nth-child(2){animation-delay:.06s}
+.job:nth-child(3){animation-delay:.12s}
+.job:nth-child(4){animation-delay:.18s}
+.cta,.panel,.application-card,.candidate-assessment-card{animation:cag-fade-up .6s both}
+.btn,.brandmark,.feature-icon,.navlinks a{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
+.btn:hover{box-shadow:0 8px 20px #17345f26}
+.btn.gold:hover{box-shadow:0 8px 22px #aebdd033}
+.brandmark:hover{transform:rotate(-5deg) scale(1.05)}
+.feature:hover .feature-icon{transform:translateY(-2px) scale(1.06)}
+.navlinks a:not(.btn):hover{transform:translateY(-1px)}
+.admin-main>.panel,.admin-main>.stats,.admin-grid>.panel{animation:cag-fade-up .5s both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+}
