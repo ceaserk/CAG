@@ -1,38 +1,44 @@
 # Candidate Assessment Group (CAG)
 
-A modern recruitment and candidate assessment platform for the United States market.
+A modern, US-focused recruitment and candidate assessment platform.
 
-## Product direction
+## What is in the first build
 
-- Premium navy, royal-blue, champagne-gold and white visual identity.
-- Public candidate experience: discover live vacancies and apply without creating an account.
-- Private recruiter workspace for vacancy management, candidate pipelines, screening and assessments.
-- US-focused locations, USD compensation and US date conventions.
-- Four recruiter accounts plus a Super Administrator role (provisioned securely; no credentials are stored in this repository).
+- Premium responsive CAG public homepage and career opportunities page.
+- Supabase-backed live vacancy listing (only published roles appear publicly).
+- Private recruiter sign-in using Supabase Auth.
+- Protected recruiter overview and vacancy management workspace.
+- Create vacancy workflow with US locations, USD salary, employment/workplace type, deadline, description, responsibilities and qualifications.
+- Draft vs. published job status; draft jobs remain private through row-level security.
+- Database foundation for organizations, recruiters, jobs, screening questions, applications, application stage history, assessments, assessment questions and assessment attempts.
+- Row-level security enabled on all application tables.
+- Profile administration uses trusted Supabase app_metadata for the Super Administrator role, never user-editable user_metadata.
 
-## Technology
+## Stack
 
-- Next.js App Router + React + TypeScript
-- Supabase Postgres, Auth and Storage
-- Responsive custom CSS design system
+Next.js 15, React 19, TypeScript, Supabase Postgres/Auth/Storage, and a custom responsive CSS design system.
 
 ## Local setup
 
-1. Install Node.js 20.9 or newer.
+1. Use Node.js 20.9 or newer.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local`.
-4. Add the Supabase project URL and publishable key to `.env.local`.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 5. Run `npm run dev` and open http://localhost:3000.
 
-Never commit `.env.local`, service-role keys, passwords, candidate records, resumes or other personal data. Configure production secrets in the hosting provider's environment settings.
+Never commit `.env.local`, service-role keys, passwords, candidate records, resumes or other personal information. Production secrets belong in the hosting provider's encrypted environment settings.
 
-## Current implementation status
+## Supabase setup status
 
-The public CAG brand homepage, jobs landing page, responsive styling and recruiter sign-in entry screen are scaffolded. Recruiter authentication, role-based access control, vacancy CRUD, candidate applications, secure file storage, assessment workflows, email delivery and reporting are the next implementation milestones. The sign-in screen is intentionally disabled until real authentication and authorization are configured; it is not a fake login.
+The connected project has the core schema and security migrations applied. The security advisor currently reports no security findings. A few informational performance notices remain for multiple permissive read policies and unused indexes; those unused indexes are expected before the platform has production traffic.
 
-## Data residency
+Recruiter users still need to be invited through Supabase Auth and assigned matching rows in `public.profiles`. The Super Administrator's trusted Auth `app_metadata.role` must be set to `super_admin` through a trusted admin process. Do not set authorization roles in user-editable metadata.
 
-The currently connected Supabase project is in the EU West (Ireland) region. Review US data-residency, contractual and privacy requirements and choose an appropriate US-hosted production project before collecting real candidate personal information.
+## Production readiness
+
+The connected Supabase project is currently in EU West (Ireland). CAG's target recruitment market is the United States. Confirm applicable US privacy, contractual and data-residency requirements and select a US-region production database before accepting real candidate personal information.
+
+Candidate self-service accounts are intentionally not part of the product: candidates should apply directly to a published vacancy without registering.
 
 ## Domain
 
