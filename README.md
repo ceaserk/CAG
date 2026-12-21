@@ -43,3 +43,9 @@ Candidate self-service accounts are intentionally not part of the product: candi
 ## Domain
 
 Planned public domain: https://candidateassessmentgroup.com
+
+## Candidate application flow
+
+Candidates can open a published vacancy, review its full description and submit an application without creating an account. The application form accepts PDF/DOC/DOCX resumes up to 5 MB, optional cover letters, US contact/location details and job-specific screening questions. Resume files are stored in a private `candidate-resumes` bucket. Anonymous users can upload but cannot read candidate files or application records; active recruiters can read private resumes. Public application inserts are restricted by RLS to live, in-deadline vacancies.
+
+The application form currently writes the application and resume to Supabase. Outbound email confirmations and recruiter notifications are not yet enabled; configure a trusted email provider and server-side sending function before launch. Add CAPTCHA/rate limiting at the edge before opening the form to high-volume traffic.
