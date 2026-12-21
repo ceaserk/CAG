@@ -3,6 +3,7 @@ import { randomBytes, createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import {sendCagEmail,escapeEmailHtml,emailShell} from "@/lib/email";
 const stages=["application_received","initial_screening","under_review","shortlisted","assessment_invited","interview_invited","final_review","selected","rejected"];
 
 async function activeRecruiter() {
@@ -32,7 +33,7 @@ export async function createAssessmentInvite(formData:FormData) {
  const applicationId=String(formData.get("application_id")||"");
  const assessmentId=String(formData.get("assessment_id")||"");
  if(!applicationId||!assessmentId) throw new Error("Select an assessment.");
- const {data:application,error:appError}=await supabase.from("applications").select("id,job_id,stage").eq("id",applicationId).single();
+ const {data:application,error:appError}=await supabase.from("applications").select("id,job_id,stage,candidate_name,candidate_email").eq("id",applicationId).single();
  if(appError||!application) throw new Error("Candidate application was not found.");
  const {data:assessment,error:assessmentError}=await supabase.from("assessments").select("id,job_id,is_active,title").eq("id",assessmentId).single();
  if(assessmentError||!assessment||!assessment.is_active||assessment.job_id!==application.job_id) throw new Error("Choose an active assessment linked to this vacancy.");
@@ -52,8 +53,13 @@ export async function createAssessmentInvite(formData:FormData) {
    const {error:eventError}=await supabase.from("application_events").insert({application_id:applicationId,actor_id:user.id,from_stage:application.stage,to_stage:"assessment_invited",note:"Assessment invitation created."});
    if(eventError) throw new Error(eventError.message);
  }
+ const site=(process.env.CAG_SITE_URL||"https://candidateassessmentgroup.com").replace(/\/$/,"");
+ const emailSent=await sendCagEmail({
+  to:[application.candidate_email],subject:"Your CAG assessment invitation",
+  html:emailShell(`<p>Hello ${escapeEmailHtml(application.candidate_name)},</p><h2 style="color:#10213f">You are invited to complete an assessment.</h2><p>As part of your application for <strong>${escapeEmailHtml(assessment.title)}</strong>, please complete the assessment using the secure link below.</p><p><a href="${site}/assessment/${token}" style="display:inline-block;background:#10213f;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Start assessment</a></p><p>This private link expires in 7 days. The time limit begins when you open the assessment. Please do not share this link.</p><p>Thank you,<br/>Candidate Assessment Group</p>`)
+ });
  revalidatePath("/admin/applications/"+applicationId);
- redirect("/admin/applications/"+applicationId+"?assessmentLink="+encodeURIComponent("/assessment/"+token));
+ redirect("/admin/applications/"+applicationId+"?assessmentLink="+encodeURIComponent("/assessment/"+token)+(emailSent?"&assessmentSent=1":""));
 }
 
 export async function gradeAssessmentAttempt(formData:FormData) {
