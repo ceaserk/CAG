@@ -34,7 +34,7 @@ Never commit `.env.local`, service-role keys, passwords, candidate records, resu
 
 The connected project has the core schema and security migrations applied. Anonymous database privileges are limited to published job and organization reads, published screening-question reads, and application submission. Candidate resumes are stored in a private bucket with row-level storage policies. The Supabase advisor flags the two intentionally public assessment RPCs because they use `SECURITY DEFINER` and are callable by anonymous candidates. They are token-gated with SHA-256 hashes of random 256-bit invitation tokens, return only candidate-safe question content, and never return answer keys. Review these controls and the advisor findings before production.
 
-Recruiter users still need to be invited through Supabase Auth and assigned matching rows in `public.profiles`. The Super Administrator's trusted Auth `app_metadata.role` must be set to `super_admin` through a trusted admin process. Do not set authorization roles in user-editable metadata.
+The Super Administrator can invite recruiter accounts from the team workspace after `SUPABASE_SERVICE_ROLE_KEY` is configured as a server-only hosting secret. Invitations are sent through Supabase Auth; the platform assigns the trusted `app_metadata.role` and matching `public.profiles` row. The initial Super Administrator account must be provisioned through a trusted Supabase admin process. Never set authorization roles in user-editable metadata.
 
 ## Production readiness
 
