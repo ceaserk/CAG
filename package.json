@@ -2,26 +2,21 @@
   "name": "cag-recruitment-platform",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
-  },
+  "scripts": {"dev":"next dev","build":"next build","start":"next start","lint":"eslint ."},
   "dependencies": {
-    "@supabase/ssr": "0.6.1",
-    "@supabase/supabase-js": "2.57.4",
-    "lucide-react": "0.468.0",
-    "next": "15.5.7",
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "@supabase/ssr":"0.6.1",
+    "@supabase/supabase-js":"2.57.4",
+    "lucide-react":"0.468.0",
+    "next":"15.5.7",
+    "react":"19.0.0",
+    "react-dom":"19.0.0"
   },
   "devDependencies": {
-    "@types/node": "22.19.1",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3",
-    "eslint": "9.39.1",
-    "eslint-config-next": "15.5.7",
-    "typescript": "5.9.3"
+    "@types/node":"22.19.1",
+    "@types/react":"19.0.0",
+    "@types/react-dom":"19.0.0",
+    "eslint":"9.39.1",
+    "eslint-config-next":"15.5.7",
+    "typescript":"5.9.3"
   }
 }
