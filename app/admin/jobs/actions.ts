@@ -1,0 +1,28 @@
+"use server";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+function slugify(value:string){return value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,75)}
+export async function createJob(formData:FormData){
+ const supabase=await createClient();
+ const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/admin/login");
+ const {data:profile}=await supabase.from("profiles").select("is_active").eq("id",user.id).maybeSingle();
+ if(!profile?.is_active)throw new Error("Your recruiter access is not active.");
+ const title=String(formData.get("title")||"").trim();
+ if(!title)throw new Error("A job title is required.");
+ const base=slugify(title)||"new-role";
+ const slug=base+"-"+Math.random().toString(36).slice(2,7);
+ const numeric=(v:FormDataEntryValue|null)=>v?Number(v):null;
+ const status=String(formData.get("status")||"draft");
+ const {error}=await supabase.from("jobs").insert({
+  title,slug,organization_id:formData.get("organization_id")||null,created_by:user.id,
+  summary:String(formData.get("summary")||""),description:String(formData.get("description")||""),
+  responsibilities:String(formData.get("responsibilities")||""),qualifications:String(formData.get("qualifications")||""),
+  location_city:String(formData.get("location_city")||"")||null,location_state:String(formData.get("location_state")||"")||null,
+  workplace_type:String(formData.get("workplace_type")||"onsite"),employment_type:String(formData.get("employment_type")||"full_time"),
+  salary_min:numeric(formData.get("salary_min")),salary_max:numeric(formData.get("salary_max")),
+  application_deadline:String(formData.get("application_deadline")||"")||null,status,
+  published_at:status==="published"?new Date().toISOString():null
+ });
+ if(error)throw new Error(error.message);
+ redirect("/admin/jobs");
+}
