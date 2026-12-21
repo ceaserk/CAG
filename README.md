@@ -12,6 +12,7 @@ A modern, US-focused recruitment and candidate assessment platform.
 - Draft vs. published job status; draft jobs remain private through row-level security.
 - Database foundation for organizations, recruiters, jobs, screening questions, applications, application stage history, assessments, assessment questions and assessment attempts.
 - Recruiter assessment builder for MCQ, written, aptitude and mixed formats, including question options, objective answer keys, points, time limits and auto-submit settings.
+- Token-based candidate assessment invitations without candidate accounts, timed assessment pages, objective auto-scoring, written-response submission and recruiter grading.
 - Row-level security enabled on all application tables.
 - Profile administration uses trusted Supabase app_metadata for the Super Administrator role, never user-editable user_metadata.
 
@@ -31,7 +32,7 @@ Never commit `.env.local`, service-role keys, passwords, candidate records, resu
 
 ## Supabase setup status
 
-The connected project has the core schema and security migrations applied. Anonymous database privileges are limited to published job and organization reads, published screening-question reads, and application submission. Candidate resumes are stored in a private bucket with row-level storage policies. The latest Supabase security and performance checks report no findings.
+The connected project has the core schema and security migrations applied. Anonymous database privileges are limited to published job and organization reads, published screening-question reads, and application submission. Candidate resumes are stored in a private bucket with row-level storage policies. The Supabase advisor flags the two intentionally public assessment RPCs because they use `SECURITY DEFINER` and are callable by anonymous candidates. They are token-gated with SHA-256 hashes of random 256-bit invitation tokens, return only candidate-safe question content, and never return answer keys. Review these controls and the advisor findings before production.
 
 Recruiter users still need to be invited through Supabase Auth and assigned matching rows in `public.profiles`. The Super Administrator's trusted Auth `app_metadata.role` must be set to `super_admin` through a trusted admin process. Do not set authorization roles in user-editable metadata.
 
@@ -49,4 +50,4 @@ Planned public domain: https://candidateassessmentgroup.com
 
 Candidates can open a published vacancy, review its full description and submit an application without creating an account. The application form accepts PDF/DOC/DOCX resumes up to 5 MB, optional cover letters, US contact/location details and job-specific screening questions. Resume files are stored in a private `candidate-resumes` bucket. Anonymous users can upload but cannot read candidate files or application records; active recruiters can read private resumes. Public application inserts are restricted by RLS to live, in-deadline vacancies.
 
-The application form currently writes the application and resume to Supabase. Outbound email confirmations and recruiter notifications are not yet enabled; configure a trusted email provider and server-side sending function before launch. Add CAPTCHA/rate limiting at the edge before opening the form to high-volume traffic. Assessment question authoring is available to recruiters; candidate assessment delivery, invitation links and timed attempt execution still need to be built.
+The application form currently writes the application and resume to Supabase. Outbound email confirmations and recruiter notifications are not yet enabled; configure a trusted email provider and server-side sending function before launch. Add CAPTCHA/rate limiting at the edge before opening the form to high-volume traffic. Assessment authoring, secure invitation-link generation, candidate assessment delivery, timed attempts, objective scoring and recruiter manual grading are implemented. Invitation emails are not yet configured; recruiters currently copy and send the private link themselves.
