@@ -55,3 +55,26 @@ export async function createAssessmentInvite(formData:FormData) {
  revalidatePath("/admin/applications/"+applicationId);
  redirect("/admin/applications/"+applicationId+"?assessmentLink="+encodeURIComponent("/assessment/"+token));
 }
+
+export async function gradeAssessmentAttempt(formData:FormData) {
+ const {supabase,user}=await activeRecruiter();
+ const attemptId=String(formData.get("attempt_id")||"");
+ const scoreRaw=String(formData.get("score")||"");
+ const notes=String(formData.get("grading_notes")||"").trim();
+ if(!attemptId||scoreRaw==="") throw new Error("Enter the final assessment score.");
+ const score=Number(scoreRaw);
+ if(!Number.isFinite(score)||score<0) throw new Error("Enter a valid non-negative score.");
+ const {data:attempt,error:attemptError}=await supabase.from("assessment_attempts").select("id,assessment_id,application_id,status").eq("id",attemptId).single();
+ if(attemptError||!attempt) throw new Error("Assessment attempt was not found.");
+ if(!["submitted","graded"].includes(attempt.status)) throw new Error("Only submitted assessments can be graded.");
+ const {data:questions,error:questionError}=await supabase.from("assessment_questions").select("points").eq("assessment_id",attempt.assessment_id);
+ if(questionError) throw new Error(questionError.message);
+ const maxScore=(questions||[]).reduce((sum,q)=>sum+Number(q.points||0),0);
+ if(score>maxScore) throw new Error("The score cannot exceed the total available points ("+maxScore+").");
+ const {error}=await supabase.from("assessment_attempts").update({
+   score,grading_notes:notes,graded_at:new Date().toISOString(),graded_by:user.id,status:"graded"
+ }).eq("id",attemptId);
+ if(error) throw new Error(error.message);
+ revalidatePath("/admin/applications/"+attempt.application_id);
+ redirect("/admin/applications/"+attempt.application_id);
+}
