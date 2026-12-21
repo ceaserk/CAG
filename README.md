@@ -11,6 +11,7 @@ A modern, US-focused recruitment and candidate assessment platform.
 - Create vacancy workflow with US locations, USD salary, employment/workplace type, deadline, description, responsibilities and qualifications.
 - Draft vs. published job status; draft jobs remain private through row-level security.
 - Database foundation for organizations, recruiters, jobs, screening questions, applications, application stage history, assessments, assessment questions and assessment attempts.
+- Recruiter assessment builder for MCQ, written, aptitude and mixed formats, including question options, objective answer keys, points, time limits and auto-submit settings.
 - Row-level security enabled on all application tables.
 - Profile administration uses trusted Supabase app_metadata for the Super Administrator role, never user-editable user_metadata.
 
@@ -30,13 +31,13 @@ Never commit `.env.local`, service-role keys, passwords, candidate records, resu
 
 ## Supabase setup status
 
-The connected project has the core schema and security migrations applied. The security advisor currently reports no security findings. A few informational performance notices remain for multiple permissive read policies and unused indexes; those unused indexes are expected before the platform has production traffic.
+The connected project has the core schema and security migrations applied. Anonymous database privileges are limited to published job and organization reads, published screening-question reads, and application submission. Candidate resumes are stored in a private bucket with row-level storage policies. The latest Supabase security and performance checks report no findings.
 
 Recruiter users still need to be invited through Supabase Auth and assigned matching rows in `public.profiles`. The Super Administrator's trusted Auth `app_metadata.role` must be set to `super_admin` through a trusted admin process. Do not set authorization roles in user-editable metadata.
 
 ## Production readiness
 
-The connected Supabase project is currently in EU West (Ireland). CAG's target recruitment market is the United States. Confirm applicable US privacy, contractual and data-residency requirements and select a US-region production database before accepting real candidate personal information.
+The connected Supabase project remains in EU West (Ireland), as selected by the project owner. This does not change the platform's US recruitment focus or functionality. Before accepting real candidate personal information, confirm applicable US privacy, contractual and cross-border data-transfer requirements with the organization's advisers.
 
 Candidate self-service accounts are intentionally not part of the product: candidates should apply directly to a published vacancy without registering.
 
@@ -48,4 +49,4 @@ Planned public domain: https://candidateassessmentgroup.com
 
 Candidates can open a published vacancy, review its full description and submit an application without creating an account. The application form accepts PDF/DOC/DOCX resumes up to 5 MB, optional cover letters, US contact/location details and job-specific screening questions. Resume files are stored in a private `candidate-resumes` bucket. Anonymous users can upload but cannot read candidate files or application records; active recruiters can read private resumes. Public application inserts are restricted by RLS to live, in-deadline vacancies.
 
-The application form currently writes the application and resume to Supabase. Outbound email confirmations and recruiter notifications are not yet enabled; configure a trusted email provider and server-side sending function before launch. Add CAPTCHA/rate limiting at the edge before opening the form to high-volume traffic.
+The application form currently writes the application and resume to Supabase. Outbound email confirmations and recruiter notifications are not yet enabled; configure a trusted email provider and server-side sending function before launch. Add CAPTCHA/rate limiting at the edge before opening the form to high-volume traffic. Assessment question authoring is available to recruiters; candidate assessment delivery, invitation links and timed attempt execution still need to be built.
