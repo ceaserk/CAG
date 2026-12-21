@@ -44,10 +44,11 @@ export async function addAssessmentQuestion(formData: FormData) {
   if (type === "mcq" && (options.length < 2 || !correct || !options.includes(correct))) {
     throw new Error("Multiple-choice questions need at least two options and a correct answer that matches one option.");
   }
+  const { data: lastQuestion } = await supabase.from("assessment_questions").select("sort_order").eq("assessment_id", assessmentId).order("sort_order", { ascending: false }).limit(1).maybeSingle();
   const { error } = await supabase.from("assessment_questions").insert({
     assessment_id: assessmentId, prompt, question_type: type,
     options: type === "mcq" ? options : [], correct_answer: type === "mcq" ? correct : null,
-    points, sort_order: Date.now()
+    points, sort_order: (lastQuestion?.sort_order ?? -1) + 1
   });
   if (error) throw new Error(error.message);
   redirect("/admin/assessments/" + assessmentId);
