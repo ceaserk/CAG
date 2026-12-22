@@ -220,3 +220,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   .job-detail .breadcrumbs{font-size:11px;padding:17px 0;line-height:1.6}
   .job-detail .topbar{min-height:68px}
 }
+
+
+
+/* Recruiter workspace refinement */
+.admin{background:#f5f7fb;min-width:0}
+.admin .sidebar{position:sticky;top:0;height:100vh;min-height:100vh;overflow-y:auto}
+.admin-main{width:100%;max-width:1500px;margin:0 auto;padding:38px clamp(20px,3vw,48px)}
+.admin-top{gap:22px;align-items:flex-start}
+.admin-top>div{min-width:0}
+.admin-top h1{line-height:1.2;letter-spacing:-.035em}
+.admin-top .btn{flex:0 0 auto;margin-top:8px}
+.admin .stats{gap:18px}
+.admin .stat{padding:22px;box-shadow:0 4px 18px #172b5008}
+.admin .stat strong{font-size:32px}
+.admin .panel{padding:26px;box-shadow:0 4px 18px #172b5008}
+.admin .panel p{max-width:720px}
+.admin .sidebar .side-link{transition:background .18s ease,color .18s ease}
+.admin .sidebar .side-link.active{background:#ffffff1c;color:#fff;font-weight:700}
+@media(max-width:850px){
+  .admin{display:flex;flex-direction:column;min-height:100vh}
+  .admin .sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;display:flex;align-items:center;gap:6px;padding:13px 16px;background:#101a2e}
+  .admin .sidebar .brand{flex:0 0 100%;margin:0 0 8px 2px}
+  .admin .sidebar .side-label{display:none}
+  .admin .sidebar .side-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0;padding:10px 12px;font-size:12px;white-space:nowrap;background:#ffffff0b}
+  .admin .sidebar>div:last-child{display:none}
+  .admin-main{padding:25px 20px 40px}
+  .admin-top{align-items:flex-start;flex-direction:column;margin-bottom:22px}
+  .admin-top .btn{margin-top:0;width:100%}
+  .admin .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .admin .stat{padding:17px;min-width:0}
+  .admin .stat strong{font-size:27px}
+  .admin .stat span{line-height:1.45}
+  .admin .panel{padding:21px}
+}
+@media(max-width:520px){
+  .admin .sidebar{gap:6px;padding:12px}
+  .admin .sidebar .side-link{padding:9px 10px;font-size:11px}
+  .admin-main{padding:22px 14px 34px}
+  .admin-top h1{font-size:25px}
+  .admin .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .admin .stat{padding:14px 12px;border-radius:11px}
+  .admin .stat strong{font-size:24px;margin:7px 0 3px}
+  .admin .stat span{font-size:10px}
+  .admin .panel{padding:18px}
+}
