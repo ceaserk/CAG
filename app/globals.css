@@ -195,3 +195,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Public vacancy detail: readable desktop and mobile layout */
+.job-detail{padding:clamp(20px,4vw,38px);max-width:1000px;margin:0 auto 64px}
+.job-detail .detail-copy{max-width:780px;margin:30px auto 0;width:100%}
+.job-detail .detail-copy h2{font-size:clamp(19px,2.4vw,23px);line-height:1.35;margin:30px 0 10px}
+.job-detail .detail-copy p{font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.job-detail .job-summary{max-width:780px}
+.job-detail .apply-strip{align-items:center}
+.job-detail .apply-strip .btn{white-space:nowrap}
+.job-detail .breadcrumbs{overflow-wrap:anywhere}
+@media(max-width:650px){
+  .job-detail{padding:20px 17px;margin-bottom:38px;border-radius:12px}
+  .job-detail>h1{font-size:clamp(27px,8vw,36px);line-height:1.18}
+  .job-detail .job-company{font-size:14px}
+  .job-detail .job-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .job-detail .job-facts span{font-size:11px;line-height:1.5;min-width:0}
+  .job-detail .job-summary{font-size:14px;line-height:1.8}
+  .job-detail .apply-strip{padding:16px;gap:13px}
+  .job-detail .apply-strip .btn{width:100%;white-space:normal}
+  .job-detail .detail-copy{margin-top:24px}
+  .job-detail .detail-copy p{font-size:14px;line-height:1.85}
+  .job-detail .breadcrumbs{font-size:11px;padding:17px 0;line-height:1.6}
+  .job-detail .topbar{min-height:68px}
+}
