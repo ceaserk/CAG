@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 function slugify(value:string){return value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,75)}
 async function resolveOrganization(supabase:any, value:FormDataEntryValue|null){
@@ -67,5 +68,28 @@ export async function setJobStatus(formData:FormData){
  if(!id||!["draft","published","closed","archived"].includes(status))throw new Error("Invalid vacancy status.");
  const {error}=await supabase.from("jobs").update({status,published_at:status==="published"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",id);
  if(error)throw new Error(error.message);
+ redirect("/admin/jobs");
+}
+
+export async function deleteJob(formData:FormData){
+ const supabase=await createClient();
+ const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/admin/login");
+ const {data:profile}=await supabase.from("profiles").select("is_active").eq("id",user.id).maybeSingle();
+ if(!profile?.is_active)throw new Error("Your recruiter access is not active.");
+ const id=String(formData.get("id")||"");
+ if(!id)throw new Error("Choose a vacancy to remove.");
+ const {data:job,error:jobError}=await supabase.from("jobs").select("id").eq("id",id).maybeSingle();
+ if(jobError||!job)throw new Error("Vacancy not found or you do not have permission to remove it.");
+ const {count,error:countError}=await supabase.from("applications").select("id",{count:"exact",head:true}).eq("job_id",id);
+ if(countError)throw new Error(countError.message);
+ if((count||0)>0){
+  const {error}=await supabase.from("jobs").update({status:"archived",published_at:null,updated_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw new Error(error.message);
+ } else {
+  const {error}=await supabase.from("jobs").delete().eq("id",id);
+  if(error)throw new Error(error.message);
+ }
+ revalidatePath("/admin/jobs");
+ revalidatePath("/jobs");
  redirect("/admin/jobs");
 }
