@@ -20,7 +20,7 @@ export async function submitApplication(formData:FormData) {
  if(file.size>5*1024*1024) throw new Error("Your resume must be 5 MB or smaller.");
  const allowed=["application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
  if(!allowed.includes(file.type)) throw new Error("Please upload a PDF, DOC or DOCX resume.");
- const {data:job,error:jobError}=await supabase.from("jobs").select("id,title,slug,application_deadline").eq("id",jobId).eq("status","published").maybeSingle();
+ const {data:job,error:jobError}=await supabase.from("jobs").select("id,title,slug,application_deadline,created_by").eq("id",jobId).eq("status","published").maybeSingle();
  if(jobError||!job) throw new Error("This vacancy is no longer accepting applications.");
  if(job.application_deadline&&new Date(job.application_deadline+"T23:59:59")<new Date()) throw new Error("The application deadline has passed.");
  const {data:questions,error:questionError}=await supabase.from("screening_questions").select("id,question,question_type,options,is_required").eq("job_id",jobId).order("sort_order");
@@ -41,7 +41,7 @@ export async function submitApplication(formData:FormData) {
  const upload=await supabase.storage.from("candidate-resumes").upload(path,file,{contentType:file.type,upsert:false});
  if(upload.error) throw new Error("Resume upload failed. Please try again.");
  const {error:insertError}=await supabase.from("applications").insert({
-  job_id:jobId,candidate_name:candidateName,candidate_email:candidateEmail,
+  job_id:jobId,assigned_to:job.created_by,candidate_name:candidateName,candidate_email:candidateEmail,
   candidate_phone:candidatePhone||null,city:city||null,state:state||null,
   resume_path:path,cover_letter:coverLetter||null,screening_answers:answers
  });
