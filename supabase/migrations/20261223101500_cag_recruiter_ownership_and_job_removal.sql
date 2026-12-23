@@ -94,3 +94,27 @@ create policy candidate_resume_assignee_or_superadmin_read on storage.objects fo
 using (bucket_id='candidate-resumes' and exists(select 1 from public.jobs j where j.id::text=split_part(objects.name,'/',1) and (
  j.created_by=(select auth.uid()) or exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.is_active and p.role='super_admin' and (select auth.jwt()->'app_metadata'->>'role')='super_admin')
 )));
+
+-- Assign each new candidate application to the owner of the vacancy.
+create or replace function public.assign_application_to_vacancy_owner()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  select j.created_by into new.assigned_to
+  from public.jobs j
+  where j.id = new.job_id
+    and j.status = 'published'
+    and (j.application_deadline is null or j.application_deadline >= current_date);
+  if new.assigned_to is null then
+    raise exception 'This vacancy is not accepting applications.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists assign_application_to_vacancy_owner on public.applications;
+create trigger assign_application_to_vacancy_owner
+before insert on public.applications
+for each row execute function public.assign_application_to_vacancy_owner();
