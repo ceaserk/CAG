@@ -3,11 +3,12 @@ import { useEffect,useRef,useState } from "react";
 import { submitCandidateAssessment } from "./actions";
 type Question={id:string;prompt:string;question_type:"mcq"|"written";options:string[];points:number};
 type Assessment={status:string;candidate_name:string;job_title:string;title:string;instructions:string;assessment_type:string;auto_submit:boolean;deadline_at:string|null;questions:Question[];score:number|null};
+type AssessmentResult={ok:boolean;status:string;objective_score:number|null;manual_grading_required?:boolean};
 export default function AssessmentRunner({token,assessment}:{token:string;assessment:Assessment}) {
  const [answers,setAnswers]=useState<Record<string,string>>({});
  const [remaining,setRemaining]=useState<number|null>(assessment.deadline_at?Math.max(0,Math.ceil((new Date(assessment.deadline_at).getTime()-Date.now())/1000)):null);
  const [submitting,setSubmitting]=useState(false);
- const [result,setResult]=useState<any>(assessment.status==="submitted"||assessment.status==="graded"?{ok:true,status:assessment.status,objective_score:assessment.score}:null);
+ const [result,setResult]=useState<AssessmentResult|null>(assessment.status==="submitted"||assessment.status==="graded"?{ok:true,status:assessment.status,objective_score:assessment.score}:null);
  const [error,setError]=useState("");
  const submitted=useRef(false);
  useEffect(()=>{if(!assessment.deadline_at||result)return;const update=()=>setRemaining(Math.max(0,Math.ceil((new Date(assessment.deadline_at as string).getTime()-Date.now())/1000)));update();const timer=window.setInterval(update,1000);return()=>window.clearInterval(timer);},[assessment.deadline_at,result]);
