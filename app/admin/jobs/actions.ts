@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 function slugify(value:string){return value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,75)}
-async function resolveOrganization(supabase:any, value:FormDataEntryValue|null){
+type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>;
+async function resolveOrganization(supabase:SupabaseServerClient, value:FormDataEntryValue|null){
  const name=String(value||"").trim();
  if(!name)throw new Error("A hiring organization is required.");
  const slug=slugify(name)||"hiring-organization";
