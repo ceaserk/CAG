@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
       <div className="eyebrow">Private recruiter workspace</div>
       <h1 style={{fontSize:30,color:"var(--navy)",margin:"10px 0"}}>Create or reset your password.</h1>
       {sent ? <p className="muted" style={{fontSize:13,lineHeight:1.7}}>If the account exists, a secure password link has been sent. Check your inbox and spam folder, then open the newest link to create your password.</p> : <>
-        <p className="muted" style={{fontSize:13,lineHeight:1.7}}>Enter your CAG administrator email. We'll send a secure link to choose a password.</p>
+        <p className="muted" style={{fontSize:13,lineHeight:1.7}}>Enter your CAG administrator email. We&apos;ll send a secure link to choose a password.</p>
         <form onSubmit={submit}>
           <div className="field"><label htmlFor="email">Work email</label><input id="email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></div>
           {error && <p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
