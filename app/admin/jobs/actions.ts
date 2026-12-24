@@ -27,6 +27,7 @@ export async function createJob(formData:FormData){
   title,slug,organization_id:organizationId,created_by:user.id,
   summary:String(formData.get("summary")||""),description:String(formData.get("description")||""),
   responsibilities:String(formData.get("responsibilities")||""),qualifications:String(formData.get("qualifications")||""),
+  other_benefits:String(formData.get("other_benefits")||""),
   location_city:String(formData.get("location_city")||"")||null,location_state:String(formData.get("location_state")||"")||null,
   workplace_type:String(formData.get("workplace_type")||"onsite"),employment_type:String(formData.get("employment_type")||"full_time"),
   salary_min:numeric(formData.get("salary_min")),salary_max:numeric(formData.get("salary_max")),
@@ -50,7 +51,7 @@ export async function updateJob(formData:FormData){
  const {error}=await supabase.from("jobs").update({
   title,organization_id:organizationId,summary:String(formData.get("summary")||""),
   description:String(formData.get("description")||""),responsibilities:String(formData.get("responsibilities")||""),
-  qualifications:String(formData.get("qualifications")||""),location_city:String(formData.get("location_city")||"")||null,
+  qualifications:String(formData.get("qualifications")||""),other_benefits:String(formData.get("other_benefits")||""),location_city:String(formData.get("location_city")||"")||null,
   location_state:String(formData.get("location_state")||"")||null,workplace_type:String(formData.get("workplace_type")||"onsite"),
   employment_type:String(formData.get("employment_type")||"full_time"),salary_min:numeric(formData.get("salary_min")),
   salary_max:numeric(formData.get("salary_max")),application_deadline:String(formData.get("application_deadline")||"")||null,
