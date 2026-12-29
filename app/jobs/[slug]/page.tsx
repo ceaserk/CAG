@@ -27,7 +27,7 @@ export default async function JobDetail({ params }: { params: Promise<{ slug: st
         : "Compensation not listed";
   const organization = Array.isArray(job.organizations) ? job.organizations[0] : job.organizations;
   const location = [job.location_city, job.location_state].filter(Boolean).join(", ") || "United States";
-  const label = (value: string) => value.replace(/_/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+  const label = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
   return (
     <>
