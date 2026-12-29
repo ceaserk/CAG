@@ -63,6 +63,11 @@ export default async function JobDetail({ params }: { params: Promise<{ slug: st
             {job.qualifications && <section><h2>Qualifications and requirements</h2><p className="preserve">{job.qualifications}</p></section>}
             {job.other_benefits && <section><h2>Benefits and perks</h2><p className="preserve">{job.other_benefits}</p></section>}
             {job.application_deadline && <p className="role-deadline">Application deadline: {new Date(job.application_deadline + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>}
+            <section className="role-description-apply">
+              <h2>{closed ? "Explore your next opportunity" : "Ready to take the next step?"}</h2>
+              <p>{closed ? "Applications for this role have closed. Browse our other current opportunities." : "If this opportunity matches your experience, submit your application and resume online."}</p>
+              {!closed ? <Link className="btn gold role-apply-button" href={"/jobs/" + job.slug + "/apply"}>Apply for this role <span aria-hidden="true">→</span></Link> : <Link className="btn outline role-apply-button" href="/jobs">Browse current opportunities</Link>}
+            </section>
           </article>
           <aside className="role-partner-note"><div className="role-partner-mark">C</div><div className="eyebrow">Recruitment partner</div><h2>Connecting organisations with talent.</h2><p>Candidate Assessment Group works with hiring organisations to share opportunities and support their recruitment process. Applications for this role are submitted through CAG for review by the hiring team.</p><Link href="/jobs">Explore other opportunities →</Link></aside>
         </div>
