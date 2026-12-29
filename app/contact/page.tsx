@@ -12,7 +12,7 @@ export default function Page() {
     <PublicPage
       eyebrow="Contact"
       title="Contact Candidate Assessment Group."
-      intro="Candidate Assessment Group welcomes genuine enquiries from employers and candidates. Please use the official email contact below."
+      intro="Candidate Assessment Group welcomes enquiries from employers and candidates. Please use the official email contact below."
     >
       <ContentSection title="Official contact">
         <p>
@@ -31,17 +31,11 @@ export default function Page() {
           unnecessary sensitive personal information.
         </p>
       </ContentSection>
-      <ContentSection title="Candidate support and recruitment safety">
-        <p>
-          CAG does not charge candidates fees to apply for jobs or participate
-          in recruitment assessments. Do not pay anyone claiming that payment
-          is required to secure an interview, assessment result or job offer.
-          Never share account passwords or payment details as part of a
-          recruitment process.
-        </p>
+      <ContentSection title="Candidate enquiries">
         <p>
           For current opportunities, visit{" "}
-          <Link href="/jobs">Career opportunities</Link>.
+          <Link href="/jobs">Career opportunities</Link>. If you have already
+          applied, include the relevant job title when contacting CAG.
         </p>
       </ContentSection>
     </PublicPage>
