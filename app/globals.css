@@ -327,3 +327,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(max-width:850px){.careers-hero-inner{grid-template-columns:1fr;gap:28px;padding-top:56px;padding-bottom:50px}.careers-side-note{max-width:500px}.vacancy-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.careers-hero-inner{padding-top:46px;padding-bottom:40px}.careers-hero h1{font-size:clamp(36px,10vw,46px)}.careers-hero p{font-size:14px}.careers-trust-points{display:grid;gap:10px}.careers-side-note{padding:19px}.careers-results{padding-top:35px;padding-bottom:45px}.careers-results-head{align-items:flex-start;flex-direction:column}.careers-results-head h2{font-size:26px}.vacancy-count{align-self:flex-start}.vacancy-grid{grid-template-columns:1fr;gap:13px}.vacancy-card{padding:19px}.vacancy-card h3{font-size:18px}.vacancy-summary{min-height:0}.vacancy-card-bottom{align-items:flex-start;flex-direction:column;gap:9px}.vacancy-view-link{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.vacancy-card,.vacancy-view-link span{transition:none!important}}
+
+
+/* Refined public vacancy and application pages */
+.role-hero{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:32px;align-items:center;padding:34px 0 38px;border-bottom:1px solid var(--line)}
+.role-hero-main h1{font-size:clamp(34px,4.5vw,52px);line-height:1.12;color:var(--navy);margin:12px 0 8px;max-width:760px}
+.role-employer{font-size:14px;font-weight:700;color:#526078;margin:0}
+.role-summary{font-size:15px;line-height:1.8;color:#58657a;max-width:760px;margin:20px 0}
+.role-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;max-width:700px}
+.role-facts span{display:grid;gap:5px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;color:#526078;font-size:12px;text-transform:capitalize}
+.role-facts b{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#8792a4}
+.role-apply-panel{background:var(--navy);border-radius:15px;padding:25px;color:white;box-shadow:0 14px 35px #10213f18}
+.role-panel-kicker{display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.role-apply-panel strong{display:block;font:800 21px Manrope;margin:12px 0 8px}
+.role-apply-panel p{font-size:12px;line-height:1.7;color:#c8d2e1;margin:0 0 18px}
+.role-apply-button{width:100%;gap:10px}
+.role-apply-panel small{display:block;text-align:center;color:#b7c2d2;font-size:10px;margin-top:12px}
+.role-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:42px;padding:34px 0 72px}
+.role-description{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.role-description section+section{border-top:1px solid var(--line);margin-top:25px;padding-top:5px}
+.role-description h2{font-size:20px;color:var(--navy);margin:14px 0 10px}
+.role-description p{font-size:14px;line-height:1.9;color:#58657a}
+.role-deadline{border-top:1px solid var(--line);padding-top:18px;font-size:12px!important;font-weight:700;color:var(--navy)!important}
+.role-partner-note{align-self:start;background:#edf2f9;border:1px solid #e1e8f2;border-radius:14px;padding:23px}
+.role-partner-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:var(--navy);color:var(--gold);font:800 18px Manrope;margin-bottom:22px}
+.role-partner-note h2{font-size:19px;line-height:1.35;color:var(--navy);margin:10px 0}
+.role-partner-note p{font-size:12px;line-height:1.8;color:#5e6b80}
+.role-partner-note>a{font-size:12px;font-weight:700;color:var(--blue)}
+.apply-page{min-height:65vh;padding-bottom:20px}
+.apply-page-intro{text-align:center;padding:28px 0 22px}
+.apply-page-intro h1{font-size:clamp(32px,4vw,43px);color:var(--navy);margin:10px auto}
+.apply-page-intro p{color:var(--muted);font-size:13px;line-height:1.7}
+.apply-page-intro p span{padding:0 5px;color:var(--gold)}
+.apply-closed{max-width:820px;margin:10px auto 70px}
+.apply-closed a{font-weight:700;text-decoration:underline}
+@media(max-width:850px){.role-hero{grid-template-columns:1fr}.role-apply-panel{max-width:none}.role-content-layout{grid-template-columns:1fr;gap:20px}.role-partner-note{order:-1}}
+@media(max-width:600px){.role-facts{grid-template-columns:1fr 1fr}.role-description{padding:22px 20px}.role-content-layout{padding-top:22px}.role-hero{padding-top:24px}.apply-page-intro{padding-top:15px}}
