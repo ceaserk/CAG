@@ -81,7 +81,7 @@ export default async function Jobs() {
               <h2>Current opportunities</h2>
               <p>Browse the roles currently published through CAG.</p>
             </div>
-            {configured && <div className="vacancy-count"><strong>{jobs.length}</strong><span>{jobs.length === 1 ? "published role" : "published roles"}</span></div>}
+            {configured && <div className="vacancy-count"><strong>{jobs.length}</strong><span>{jobs.length === 1 ? "open role" : "open roles"}</span></div>}
           </div>
 
           {!configured ? (
@@ -97,7 +97,7 @@ export default async function Jobs() {
                     <div className="vacancy-card-top">
                       <span className="vacancy-company-mark">C</span>
                       <span className="vacancy-company-name">{organizationName(job.organizations)}</span>
-                      <span className="vacancy-status"><i /> Published</span>
+                      <span className="vacancy-status"><i /> Open opportunity</span>
                     </div>
                     <h3>{job.title}</h3>
                     {job.summary && <p className="vacancy-summary">{job.summary}</p>}
