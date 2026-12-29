@@ -363,3 +363,86 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .apply-closed a{font-weight:700;text-decoration:underline}
 @media(max-width:850px){.role-hero{grid-template-columns:1fr}.role-apply-panel{max-width:none}.role-content-layout{grid-template-columns:1fr;gap:20px}.role-partner-note{order:-1}}
 @media(max-width:600px){.role-facts{grid-template-columns:1fr 1fr}.role-description{padding:22px 20px}.role-content-layout{padding-top:22px}.role-hero{padding-top:24px}.apply-page-intro{padding-top:15px}}
+
+
+/* CAG public experience: deeper navy and restrained light surfaces */
+body{background:#0b1426;color:#e6edf7}
+.topbar{background:#101d35;border-bottom-color:#263752;box-shadow:0 5px 22px #02081755}
+.brand{color:#f3f6fb}
+.brand small{color:#9baac0}
+.brandmark{background:#263f68;color:#e8d6b2}
+.navlinks{color:#c1ccdc}
+.navlinks a:not(.btn):hover{color:#e6c98f}
+.btn.outline{background:#172640;border-color:#52647e;color:#f1f5fb}
+.section{background:#0d192d;color:#e6edf7}
+.section h2{color:#f1f5fb}
+.section-sub{color:#aebbd0}
+.section .feature{background:linear-gradient(145deg,#172640,#122039);border-color:#2b3d59;box-shadow:0 12px 30px #02081735}
+.section .feature h3{color:#f1f5fb}
+.section .feature p{color:#b6c2d4}
+.section .feature-icon{background:#263e64;color:#e7d4ad}
+.section#approach{background:linear-gradient(135deg,#14243d,#0d192d)!important}
+.section .panel{background:linear-gradient(145deg,#1a2c49,#14233b)!important;border-color:#314662!important}
+.section .panel h3{color:#f2f5fa}
+.section .panel p{color:#b8c5d8}
+.section .cta{background:linear-gradient(120deg,#1b3153,#142640);border-color:#354c6b;box-shadow:inset 0 1px #ffffff12}
+.section .cta h2{color:#f4f6fa}
+.section .cta .muted{color:#bac6d8}
+.section> .shell[style*="border-top"]{border-color:#2a3c57!important}
+.public-pagehead{background:radial-gradient(ellipse at 95% 12%,#203a60 0,transparent 45%),#0d192d;border-bottom-color:#263752}
+.public-pagehead h1,.public-section h2,.public-section h3{color:#f1f5fb}
+.public-pagehead>p,.public-section p,.public-section li{color:#b6c2d4}
+.public-section{border-bottom-color:#293b56}
+.faq-item{background:#14243c;border-color:#30435f}
+.faq-item summary{color:#f1f5fb}
+.careers-page{background:#0b1426}
+.careers-results-head h2{color:#f2f5fa}
+.careers-results-head p{color:#aebbd0}
+.vacancy-count{background:#14243c;border-color:#30435f;color:#b6c2d4}
+.vacancy-count strong{color:#f2f5fa}
+.vacancy-card{background:linear-gradient(145deg,#172943,#122039);border-color:#30435f;box-shadow:0 12px 30px #02081740}
+.vacancy-card:hover{border-color:#55719a;box-shadow:0 18px 38px #02081766}
+.vacancy-company-name{color:#c0ccdc}
+.vacancy-company-mark{background:#294366;color:#e5d3ae}
+.vacancy-status{background:#183c38;color:#9ce0c2}
+.vacancy-card h3{color:#f3f6fb}
+.vacancy-summary{color:#b5c2d5}
+.vacancy-tags span{background:#263a58;color:#d0d9e7}
+.vacancy-card-details{border-color:#30435f}
+.vacancy-card-details span{color:#d8e0eb}
+.vacancy-card-details b,.vacancy-card-bottom>span{color:#91a2ba}
+.vacancy-view-link{color:#e7cc98}
+.careers-empty{background:#14243c;border-color:#30435f}
+.careers-empty h3{color:#f2f5fa}
+.careers-empty p{color:#b5c2d5}
+.careers-footer-note{background:#172943;border-left-color:#c8a96e}
+.careers-footer-note span{color:#f2f5fa}
+.careers-footer-note p{color:#b5c2d5}
+.breadcrumbs{color:#91a2ba}
+.breadcrumbs a{color:#e4c58e}
+.role-hero{border-color:#2b3e5a}
+.role-hero-main h1{color:#f3f6fb}
+.role-employer,.role-summary{color:#b7c4d6}
+.role-facts span{background:#172943;border-color:#30435f;color:#d3dce8}
+.role-facts b{color:#93a5bd}
+.role-description{background:linear-gradient(145deg,#172943,#122039);border-color:#30435f}
+.role-description h2{color:#f1f5fb}
+.role-description p{color:#bac6d8}
+.role-description section+section,.role-deadline{border-color:#30435f}
+.role-deadline{color:#e4c58e!important}
+.role-partner-note{background:#1b2d49;border-color:#354b69}
+.role-partner-note h2{color:#f1f5fb}
+.role-partner-note p{color:#bdc9da}
+.role-partner-note>a{color:#e4c58e}
+.apply-page-intro h1{color:#f2f5fa}
+.apply-page-intro p{color:#b5c2d5}
+.application-card{background:#172943;border-color:#30435f;color:#e6edf7}
+.application-intro{border-color:#30435f}
+.application-intro h2,.screening-block h2,.success-card h2{color:#f2f5fa}
+.application-intro p,.screening-block>p,.privacy-note{color:#b5c2d5}
+.application-card .field label{color:#dce5f0}
+.application-card .field input,.application-card .field textarea,.application-card .field select{background:#0f1d32;border-color:#3a506f;color:#edf2f8}
+.application-card .field input[type=file]{background:#0f1d32}
+.screening-block{border-color:#30435f}
+.success-card p{color:#b5c2d5}
+@media(max-width:650px){.topbar{background:#101d35}.navlinks{color:#d2dbea}}
