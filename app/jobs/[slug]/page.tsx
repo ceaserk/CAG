@@ -36,7 +36,7 @@ export default async function JobDetail({ params }: { params: Promise<{ slug: st
         <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/jobs">Careers</Link><span>/</span><span>{job.title}</span></div>
         <section className="role-hero">
           <div className="role-hero-main">
-            <div className="eyebrow">Published career opportunity</div>
+            <div className="eyebrow">Career opportunity</div>
             <h1>{job.title}</h1>
             <p className="role-employer">{organization?.name || "CAG Hiring Partner"}</p>
             {job.summary && <p className="role-summary">{job.summary}</p>}
