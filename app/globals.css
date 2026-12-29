@@ -446,3 +446,30 @@ body{background:#0b1426;color:#e6edf7}
 .screening-block{border-color:#30435f}
 .success-card p{color:#b5c2d5}
 @media(max-width:650px){.topbar{background:#101d35}.navlinks{color:#d2dbea}}
+
+
+/* Complete the darker premium palette across remaining public surfaces */
+:root{--paper:#0b1426;--ink:#e6edf7;--muted:#aebbd0;--line:#2b3e5a;--white:#172943}
+body{background:#0b1426;color:#e6edf7}
+.pagehead{background:linear-gradient(135deg,#13243d,#0d192d);border-bottom:1px solid #293b56}
+.pagehead h1,.detail h2,.admin-top h1{color:#f1f5fb}
+.pagehead p,.detail p,.detail li{color:#b7c4d6}
+.joblist{background:#0b1426}
+.job,.detail,.feature,.panel,.stat,.formbox{background:linear-gradient(145deg,#172943,#122039);border-color:#30435f;color:#e6edf7;box-shadow:0 12px 30px #02081740}
+.job h3,.feature h3,.panel h2,.stat strong,.field label{color:#f1f5fb}
+.job .meta,.feature p,.stat span,.panel p,.muted{color:#b5c2d5}
+.pill{background:#263e60;color:#e4c58e}
+.cta{background:linear-gradient(120deg,#1b3153,#142640);border-color:#354c6b;color:#f1f5fb}
+.cta h2{color:#f1f5fb}
+.field input,.field textarea,.field select,.stage-form select{background:#0f1d32;border-color:#3a506f;color:#edf2f8}
+.field input::placeholder,.field textarea::placeholder{color:#899bb4}
+.table th{color:#aebbd0;border-color:#30435f}
+.table td{color:#d0d9e7;border-color:#293b56}
+.admin{background:#0b1426}
+.admin-main{background:#0b1426}
+.admin .panel,.admin .stat{background:linear-gradient(145deg,#172943,#122039);border-color:#30435f}
+.admin .table tr{background:#14243c;border-color:#30435f}
+.admin .table td:before{color:#9aabc2}
+.application-card .field input:focus,.application-card .field textarea:focus{border-color:#7899cc;box-shadow:0 0 0 3px #7899cc25}
+.faq-item p{color:#b6c2d4}
+@media(max-width:600px){.job,.detail,.feature,.panel,.stat,.formbox{box-shadow:0 8px 22px #02081735}}
